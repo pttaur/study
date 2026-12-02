@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+
+\node[actor] (user) at (0, 0) {Пользователь};
+\node[fbox] (builder) at (4.2, 0) {JoinBuilder\\ UI};
+\node[fbox, minimum width=4.2cm] (service) at (8.8, 0)
+  {FederationService\\ план и исполнение};
+\node[srcbox, minimum width=3.4cm] (sources) at (13.5, 0) {Источники\\ VM1 / VM2 / VM3};
+
+\node[fboxalt, minimum width=3.8cm] (temp) at (8.8, -2.2)
+  {Temp-таблицы\\ в AGGREGATOR\_DB};
+\node[fbox, minimum width=3.6cm] (result) at (13.5, -2.2)
+  {Результат JOIN\\ и история};
+
+\draw[biarrow] (user) -- (builder)
+  node[midway, above=2pt, lbl] {HTTP};
+\draw[arrow] (builder) -- (service)
+  node[midway, above=2pt, lbl] {POST};
+\draw[biarrow] (service) -- (sources)
+  node[midway, above=2pt, lbl] {JDBC};
+\draw[arrow] (service) -- (temp)
+  node[midway, right=4pt, lbl] {INSERT};
+\draw[arrow] (temp) -- (result)
+  node[midway, above=2pt, lbl] {JOIN};
+
+\end{tikzpicture}

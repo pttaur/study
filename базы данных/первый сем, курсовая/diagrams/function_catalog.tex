@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+
+\node[actor] (user) at (0, 0) {Пользователь};
+\node[fbox] (ui) at (4.5, 0) {UI / REST API};
+\node[fbox] (repo) at (9.0, 0) {CatalogRepository\\ выборка};
+\node[fboxalt] (db) at (13.5, 0) {AGGREGATOR\_DB\\ \texttt{sc\_*}};
+
+\node[fbox, minimum width=4.0cm] (tree) at (4.5, -2.0)
+  {Дерево и поиск\\ по каталогу};
+\node[fbox, minimum width=4.0cm] (details) at (9.0, -2.0)
+  {Карточка объекта\\ колонки, ключи, индексы};
+
+\draw[biarrow] (user) -- (ui)
+  node[midway, above=2pt, lbl] {HTTP};
+\draw[arrow] (ui) -- (repo)
+  node[midway, above=2pt, lbl] {запрос};
+\draw[biarrow] (repo) -- (db)
+  node[midway, above=2pt, lbl] {SELECT};
+\draw[arrow] (ui) -- (tree)
+  node[midway, right=4pt, lbl] {дерево};
+\draw[arrow] (repo) -- (details)
+  node[midway, right=4pt, lbl] {метаданные};
+\draw[arrow] (tree) -- (details)
+  node[midway, above=2pt, lbl] {выбор};
+
+\end{tikzpicture}

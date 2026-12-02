@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+
+\node[fboxalt] (baseline) at (0, 0) {Эталон\\ \texttt{sc\_*}};
+\node[srcbox] (live) at (0, -2.2) {Текущая схема\\ источник};
+\node[fbox] (loader) at (4.5, -2.2) {SchemaLoader\\ live-сбор};
+\node[fbox, minimum width=4.0cm] (diff) at (8.5, 0)
+  {DiffService\\ сопоставление и сигнатуры};
+\node[fbox, minimum width=3.6cm] (result) at (13.5, 0)
+  {DiffResult\\ ADDED / REMOVED\\ MODIFIED};
+\node[fbox, minimum width=3.6cm] (ui) at (13.5, -2.2)
+  {UI\\ SchemaDiffDrawer};
+
+\draw[arrow] (baseline) -- (diff)
+  node[midway, above=2pt, lbl] {эталон};
+\draw[arrow] (live) -- (loader)
+  node[midway, above=2pt, lbl] {SELECT};
+\draw[arrow] (loader.east) -- (6.3, -2.2) -- (6.3, 0) -- (diff.west)
+  node[pos=0.5, right=4pt, lbl] {live-каталог};
+\draw[arrow] (diff) -- (result)
+  node[midway, above=2pt, lbl] {diff};
+\draw[arrow] (result) -- (ui);
+
+\end{tikzpicture}

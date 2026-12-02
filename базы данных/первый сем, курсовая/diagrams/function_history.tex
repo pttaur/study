@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+
+\node[fbox] (service) at (0, 0) {FederationService\\ выполнение};
+\node[fbox, minimum width=3.8cm, minimum height=1.2cm] (repo) at (4.5, 0)
+  {QueryHistory\\ Repository\\ запись};
+\node[fboxalt, minimum width=3.6cm] (db) at (9.0, 0)
+  {\texttt{sc\_query\_history}\\ SQL, статус, время};
+
+\node[fbox, minimum width=3.8cm] (api) at (9.0, -2.0)
+  {REST API\\ GET /join/history};
+\node[fbox] (ui) at (13.5, -2.0) {UI\\ История};
+
+\draw[arrow] (service) -- (repo)
+  node[midway, above=2pt, lbl, font=\scriptsize] {запись};
+\draw[arrow] (repo) -- (db)
+  node[midway, above=2pt, lbl, font=\scriptsize] {INSERT};
+\draw[arrow] (db) -- (api)
+  node[midway, right=4pt, lbl] {SELECT};
+\draw[biarrow] (api) -- (ui)
+  node[midway, above=2pt, lbl] {JSON};
+
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+
+\node[actor] (user) at (0, 0) {Пользователь\\ или REST API};
+\node[fbox] (loader) at (4.5, 0) {SchemaLoader\\ сбор схемы};
+\node[fbox, minimum width=3.8cm] (connector) at (9.0, 0) {Connector\\ PostgreSQL / MariaDB};
+\node[srcbox] (source) at (13.5, 0) {Источник\\ БД};
+
+\node[fbox] (catalog) at (4.5, -2.2) {CatalogRepository\\ сохранение};
+\node[fboxalt] (storage) at (9.0, -2.2) {AGGREGATOR\_DB\\ \texttt{sc\_*}};
+
+\draw[biarrow] (user) -- (loader)
+  node[midway, above=2pt, lbl] {POST /load};
+\draw[arrow] (loader) -- (connector);
+\draw[biarrow] (connector) -- (source)
+  node[midway, above=2pt, lbl] {JDBC};
+\draw[arrow] (loader) -- (catalog)
+  node[midway, right=4pt, lbl] {нормализация};
+\draw[arrow] (catalog) -- (storage)
+  node[midway, above=2pt, lbl] {INSERT};
+
+\end{tikzpicture}

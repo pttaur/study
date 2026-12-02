@@ -47,11 +47,56 @@
 обеспечивающем целостность и однозначность связей между источниками,
 сущностями и признаками.
 
-\begin{figure}[htbp]
+\subsection{Функциональные схемы}
+
+Функциональность системы показана пятью отдельными схемами.
+Общие компоненты (интерфейс, REST API и каталог \field{sc\_*})
+повторяются, чтобы на каждой схеме был виден полный путь
+соответствующей функции.
+
+\input{\subfix{diagrams/functional-common}}
+
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
-    \input{\subfix{diagrams/functional}}%
+    \input{\subfix{diagrams/function_collect}}%
   }
-  \caption{Функциональная схема системы}
-  \label{fig:functional}
+  \caption{Функциональная схема: сбор метаданных}
+  \label{fig:function-collect}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \input{\subfix{diagrams/function_catalog}}%
+  }
+  \caption{Функциональная схема: ведение каталога и просмотр}
+  \label{fig:function-catalog}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \input{\subfix{diagrams/function_compare}}%
+  }
+  \caption{Функциональная схема: сравнение метаданных}
+  \label{fig:function-compare}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \input{\subfix{diagrams/function_federation}}%
+  }
+  \caption{Функциональная схема: федеративные запросы}
+  \label{fig:function-federation}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \input{\subfix{diagrams/function_history}}%
+  }
+  \caption{Функциональная схема: история запросов}
+  \label{fig:function-history}
 \end{figure}

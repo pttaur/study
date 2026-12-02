@@ -1,22 +1,23 @@
 \begin{tikzpicture}[x=1cm, y=1cm, font=\small]
 
-\node[fbox] (service) at (0, 0) {FederationService\\ выполнение};
-\node[fbox, minimum width=3.8cm, minimum height=1.2cm] (repo) at (4.5, 0)
-  {QueryHistory\\ Repository\\ запись};
-\node[fboxalt, minimum width=3.6cm] (db) at (9.0, 0)
-  {\texttt{sc\_query\_history}\\ SQL, статус, время};
+\node[fbox] (run) at (0, 0) {Выполнение\\ запроса};
+\node[fbox, minimum width=3.8cm, minimum height=1.3cm] (save) at (4.5, 0)
+  {Сохранение\\ сведений\\ о запросе};
+\node[fboxalt, minimum width=3.6cm] (journal) at (9.0, 0)
+  {Журнал\\ запросов};
 
-\node[fbox, minimum width=3.8cm] (api) at (9.0, -2.0)
-  {REST API\\ GET /join/history};
-\node[fbox] (ui) at (13.5, -2.0) {UI\\ История};
+\node[fbox, minimum width=3.8cm] (ui) at (9.0, -2.0)
+  {Интерфейс\\ системы};
+\node[fbox, minimum width=3.6cm] (history) at (13.5, -2.0)
+  {Просмотр\\ истории};
 
-\draw[arrow] (service) -- (repo)
+\draw[arrow] (run) -- (save)
   node[midway, above=2pt, lbl, font=\scriptsize] {запись};
-\draw[arrow] (repo) -- (db)
-  node[midway, above=2pt, lbl, font=\scriptsize] {INSERT};
-\draw[arrow] (db) -- (api)
-  node[midway, right=4pt, lbl] {SELECT};
-\draw[biarrow] (api) -- (ui)
-  node[midway, above=2pt, lbl] {JSON};
+\draw[arrow] (save) -- (journal)
+  node[midway, above=2pt, lbl, font=\scriptsize] {запись};
+\draw[arrow] (journal) -- (ui)
+  node[midway, right=4pt, lbl] {получение};
+\draw[biarrow] (ui) -- (history)
+  node[midway, above=2pt, lbl, font=\scriptsize] {запрос};
 
 \end{tikzpicture}

@@ -1,23 +1,26 @@
 \begin{tikzpicture}[x=1cm, y=1cm, font=\small]
 
-\node[fboxalt] (baseline) at (0, 0) {Эталон\\ \texttt{sc\_*}};
-\node[srcbox] (live) at (0, -2.2) {Текущая схема\\ источник};
-\node[fbox] (loader) at (4.5, -2.2) {SchemaLoader\\ live-сбор};
-\node[fbox, minimum width=4.0cm] (diff) at (8.5, 0)
-  {DiffService\\ сопоставление и сигнатуры};
-\node[fbox, minimum width=3.6cm] (result) at (13.5, 0)
-  {DiffResult\\ ADDED / REMOVED\\ MODIFIED};
+\node[fboxalt, minimum width=3.6cm] (baseline) at (0, 0)
+  {Сохранённое\\ описание};
+\node[srcbox, minimum width=3.6cm] (live) at (0, -2.2)
+  {Текущее описание\\ источника};
+\node[fbox] (loader) at (4.5, -2.2)
+  {Получение\\ описания};
+\node[fbox, minimum width=3.8cm] (compare) at (8.5, 0)
+  {Сравнение\\ описаний};
+\node[fbox, minimum width=3.8cm, minimum height=1.4cm] (result) at (13.5, 0)
+  {Различия\\ добавлено / удалено\\ изменено};
 \node[fbox, minimum width=3.6cm] (ui) at (13.5, -2.2)
-  {UI\\ SchemaDiffDrawer};
+  {Просмотр\\ различий};
 
-\draw[arrow] (baseline) -- (diff)
+\draw[arrow] (baseline) -- (compare)
   node[midway, above=2pt, lbl] {эталон};
 \draw[arrow] (live) -- (loader)
-  node[midway, above=2pt, lbl] {SELECT};
-\draw[arrow] (loader.east) -- (6.3, -2.2) -- (6.3, 0) -- (diff.west)
-  node[pos=0.5, right=4pt, lbl] {live-каталог};
-\draw[arrow] (diff) -- (result)
-  node[midway, above=2pt, lbl] {diff};
+  node[midway, above=2pt, lbl] {запрос};
+\draw[arrow] (loader.east) -- (6.3, -2.2) -- (6.3, 0) -- (compare.west)
+  node[pos=0.5, right=4pt, lbl] {текущее описание};
+\draw[arrow] (compare) -- (result)
+  node[midway, above=2pt, lbl] {итог};
 \draw[arrow] (result) -- (ui);
 
 \end{tikzpicture}

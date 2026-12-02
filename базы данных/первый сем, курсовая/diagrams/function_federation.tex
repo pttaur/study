@@ -1,16 +1,16 @@
 \begin{tikzpicture}[x=1cm, y=1cm, font=\small]
 
 \node[actor] (user) at (0, 0) {Пользователь};
-\node[fbox, minimum width=3.8cm] (builder) at (4.2, 0)
+\node[fbox, minimum width=3.8cm] (builder) at (4.4, 0)
   {Формирование\\ запроса};
-\node[fbox, minimum width=4.2cm] (merge) at (9.0, 0)
+\node[fbox, minimum width=4.2cm] (merge) at (9.5, 0)
   {Объединение\\ данных};
-\node[srcbox, minimum width=3.4cm] (sources) at (13.8, 0)
+\node[srcbox, minimum width=3.4cm] (sources) at (14.5, 0)
   {Источники\\ данных};
 
-\node[fboxalt, minimum width=4.0cm] (temp) at (9.0, -2.2)
+\node[fboxalt, minimum width=4.0cm] (temp) at (9.5, -2.2)
   {Промежуточный\\ результат};
-\node[fbox, minimum width=3.8cm] (result) at (13.8, -2.2)
+\node[fbox, minimum width=3.8cm] (result) at (14.5, -2.2)
   {Результат\\ запроса};
 
 \draw[biarrow] (user) -- (builder)

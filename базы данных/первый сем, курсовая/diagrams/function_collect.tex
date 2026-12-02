@@ -2,13 +2,13 @@
 
 \node[actor] (user) at (0, 0) {Пользователь};
 \node[fbox] (start) at (4.5, 0) {Запуск сбора\\ описаний};
-\node[fbox, minimum width=3.8cm] (read) at (9.0, 0)
+\node[fbox, minimum width=3.8cm] (read) at (9.3, 0)
   {Чтение описания\\ структуры};
-\node[srcbox] (source) at (13.5, 0) {Источник\\ данных};
+\node[srcbox] (source) at (14.1, 0) {Источник\\ данных};
 
 \node[fbox] (normalize) at (4.5, -2.2)
   {Приведение\\ к единому виду};
-\node[fboxalt, minimum width=3.6cm] (catalog) at (9.0, -2.2)
+\node[fboxalt, minimum width=3.6cm] (catalog) at (9.3, -2.2)
   {Единый каталог\\ описаний};
 
 \draw[arrow] (user) -- (start)
@@ -19,6 +19,6 @@
 \draw[arrow] (start) -- (normalize)
   node[midway, right=4pt, lbl] {описание};
 \draw[arrow] (normalize) -- (catalog)
-  node[midway, above=2pt, lbl, font=\scriptsize] {сохранение};
+  node[midway, above=2pt, lbl] {запись};
 
 \end{tikzpicture}
